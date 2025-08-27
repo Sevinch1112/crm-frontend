@@ -1,3 +1,4 @@
+// auth.js
 import api from "./config"
 
 // Authentication API functions
@@ -5,17 +6,19 @@ export const authAPI = {
   // Login user
   login: async (credentials) => {
     try {
-      const response = await api.post("/auth/login/", credentials)
+      // Backend login endpoint: /api/user/login/
+      const response = await api.post("/user/login/", credentials)
       return response.data
     } catch (error) {
       throw error.response?.data || { message: "Login failed" }
     }
   },
 
-  // Register user
+  // Register user — backendga moslandi
   register: async (userData) => {
     try {
-      const response = await api.post("/auth/register/", userData)
+      // Backend register endpoint: /api/user/register/
+      const response = await api.post("/user/register/", userData)
       return response.data
     } catch (error) {
       throw error.response?.data || { message: "Registration failed" }
@@ -64,13 +67,12 @@ export const authAPI = {
     }
   },
 
-  // Logout (if backend has logout endpoint)
+  // Logout
   logout: async () => {
     try {
       const response = await api.post("/auth/logout/")
       return response.data
     } catch (error) {
-      // Even if logout fails on backend, we'll clear local storage
       return { message: "Logged out" }
     }
   },

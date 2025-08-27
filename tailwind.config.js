@@ -1,20 +1,15 @@
 /** @type {import('tailwindcss').Config} */
-const defaultConfig = require("shadcn/ui/tailwind.config")
-
 module.exports = {
-  ...defaultConfig,
-  content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}", "*.{js,ts,jsx,tsx,mdx}"],
+  content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx,mdx}"],
   theme: {
-    ...defaultConfig.theme,
     extend: {
-      ...defaultConfig.theme.extend,
       fontFamily: {
         inter: ["Inter", "sans-serif"],
       },
       colors: {
-        ...defaultConfig.theme.extend.colors,
+        background: "hsl(0, 0%, 100%)",
+        foreground: "hsl(0, 0%, 0%)",
         primary: {
-          ...defaultConfig.theme.extend.colors.primary,
           50: "#eff6ff",
           100: "#dbeafe",
           500: "#3b82f6",
@@ -27,12 +22,6 @@ module.exports = {
           500: "#22c55e",
           600: "#16a34a",
         },
-        warning: {
-          50: "#fffbeb",
-          100: "#fef3c7",
-          500: "#f59e0b",
-          600: "#d97706",
-        },
         danger: {
           50: "#fef2f2",
           100: "#fee2e2",
@@ -41,12 +30,11 @@ module.exports = {
         },
       },
       borderRadius: {
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
+        lg: "0.5rem",
+        md: "0.375rem",
+        sm: "0.25rem",
       },
     },
   },
-  plugins: [...defaultConfig.plugins, require("tailwindcss-animate")],
-}
-  
+  plugins: [require("tailwindcss-animate")],
+};

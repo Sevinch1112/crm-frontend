@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { Link, useNavigate, useLocation } from "react-router-dom"
 import { Menu, X, User, LogOut, Settings } from "lucide-react"
 import Button from "./Button"
@@ -8,16 +8,31 @@ import Button from "./Button"
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false)
+  const [user, setUser] = useState(null)
+  const [isAuthenticated, setIsAuthenticated] = useState(false)
+  
   const navigate = useNavigate()
   const location = useLocation()
 
-  // Get user from localStorage (will be implemented in auth system)
-  const user = JSON.parse(localStorage.getItem("user") || "null")
-  const isAuthenticated = !!localStorage.getItem("token")
+  // Load user from localStorage safely
+  useEffect(() => {
+    try {
+      const userString = localStorage.getItem("user")
+      const token = localStorage.getItem("token")
+      setUser(userString ? JSON.parse(userString) : null)
+      setIsAuthenticated(!!token)
+    } catch (error) {
+      console.error("Failed to parse user from localStorage", error)
+      setUser(null)
+      setIsAuthenticated(false)
+    }
+  }, [])
 
   const handleLogout = () => {
     localStorage.removeItem("token")
     localStorage.removeItem("user")
+    setUser(null)
+    setIsAuthenticated(false)
     navigate("/login")
   }
 
@@ -28,9 +43,7 @@ const Navbar = () => {
     { name: "Aloqa", path: "/contact" },
   ]
 
-  const isActivePath = (path) => {
-    return location.pathname === path
-  }
+  const isActivePath = (path) => location.pathname === path
 
   return (
     <nav className="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-40">
@@ -208,4 +221,3 @@ const Navbar = () => {
 }
 
 export default Navbar
-    

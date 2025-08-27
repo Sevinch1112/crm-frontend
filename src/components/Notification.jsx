@@ -64,7 +64,8 @@ const Notification = ({
     },
   }
 
-  const config = types[type]
+  // fallback qo'yamiz, type noto'g'ri bo'lsa ham ishlasin
+  const config = types[type] || types["info"]
   const Icon = config.icon
 
   if (!show) return null
@@ -100,4 +101,3 @@ const Notification = ({
 }
 
 export default Notification
-        

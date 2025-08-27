@@ -1,11 +1,11 @@
 import axios from "axios"
 
-// API base configuration
-const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:8000/api"
+// // API base configuration
+// const API_BASE_URL = import.meta.env.VITE_API_URL || "http://192.168.100.10:8000/api"
 
 // Create axios instance
 const api = axios.create({
-  baseURL: API_BASE_URL,
+  baseURL: "http://192.168.100.10:8000/api", // frontend so'rovlari shu URLga boradi
   headers: {
     "Content-Type": "application/json",
   },
@@ -37,5 +37,6 @@ api.interceptors.response.use(
     return Promise.reject(error)
   },
 )
+
 
 export default api

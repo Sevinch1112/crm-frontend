@@ -1,6 +1,5 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom"
 import { AuthProvider } from "./contexts/AuthContext"
-
 // Import pages
 import Home from "./pages/Home"
 import Courses from "./pages/Courses"
